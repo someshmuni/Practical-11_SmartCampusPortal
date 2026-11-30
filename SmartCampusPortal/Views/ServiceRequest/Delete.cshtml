@@ -1,0 +1,14 @@
+@model ServiceRequest
+@{
+    ViewData["Title"] = "Delete Request";
+}
+<div class="form-shell">
+    <div class="eyebrow">CONFIRM ACTION</div><h1>Delete Request #@Model.RequestId?</h1>
+    <p>Are you sure you want to permanently delete this service request?</p>
+    <div class="delete-summary"><b>@Model.StudentName</b><span>@Model.ServiceType · @Model.Priority priority</span><p>@Model.Description</p></div>
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.RequestId" />
+        <div class="form-actions"><button class="btn danger" type="submit">Yes, Delete</button><a class="btn ghost" asp-action="Index">Cancel</a></div>
+    </form>
+</div>

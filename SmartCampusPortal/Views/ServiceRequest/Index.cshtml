@@ -1,0 +1,44 @@
+@model ServiceRequestIndexViewModel
+@{
+    ViewData["Title"] = "Service Requests";
+}
+<div class="page-title">
+    <div><div class="eyebrow">CAMPUS OPERATIONS</div><h1>Service Requests</h1><p>Search, filter and manage student requests.</p></div>
+    <a class="btn primary" asp-action="Create">+ New Request</a>
+</div>
+@if (TempData["Message"] != null) { <div class="notice">@TempData["Message"]</div> }
+<form method="get" class="filter-bar">
+    <input name="Search" value="@Model.Filter.Search" placeholder="Search student, department or description" />
+    <select name="ServiceType"><option value="">All service types</option>@foreach(var x in Lookups.ServiceTypes){<option selected="@(Model.Filter.ServiceType==x)" value="@x">@x</option>}</select>
+    <select name="Priority"><option value="">All priorities</option>@foreach(var x in Lookups.Priorities){<option selected="@(Model.Filter.Priority==x)" value="@x">@x</option>}</select>
+    <select name="Status"><option value="">All statuses</option>@foreach(var x in Lookups.Statuses){<option selected="@(Model.Filter.Status==x)" value="@x">@x</option>}</select>
+    <button class="btn dark" type="submit">Apply</button>
+    <a class="btn ghost" asp-action="Index">Clear</a>
+</form>
+<section class="panel">
+<div class="table-wrap">
+<table>
+<thead><tr><th>ID</th><th>Student / Dept.</th><th>Service</th><th>Description</th><th>Priority</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+<tbody>
+@foreach(var r in Model.Requests) {
+<tr>
+<td>#@r.RequestId</td><td><b>@r.StudentName</b><small class="sub">@r.Department</small></td>
+<td>@r.ServiceType</td><td class="description">@r.Description</td>
+<td><span class="pill @r.Priority.ToLowerInvariant()">@r.Priority</span></td>
+<td>
+<form asp-action="UpdateStatus" method="post" class="status-form">
+@Html.AntiForgeryToken()
+<input type="hidden" name="id" value="@r.RequestId" />
+<select name="status" onchange="this.form.submit()">
+@foreach(var st in Lookups.Statuses){<option selected="@(r.Status==st)" value="@st">@st</option>}
+</select>
+</form>
+</td>
+<td>@r.RequestDate.ToString("dd MMM yyyy")</td>
+<td class="actions"><a asp-action="Edit" asp-route-id="@r.RequestId">Edit</a><a class="danger-link" asp-action="Delete" asp-route-id="@r.RequestId">Delete</a></td>
+</tr>
+}
+@if(Model.Requests.Count==0){<tr><td colspan="8" class="empty">No requests match your filters.</td></tr>}
+</tbody></table>
+</div>
+</section>

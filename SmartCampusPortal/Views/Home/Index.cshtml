@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    var s = (DashboardSummary)ViewBag.Summary;
+}
+<section class="hero">
+    <div>
+        <div class="eyebrow">CAMPUS SERVICES · ONE PLACE</div>
+        <h1>Smart Campus Service Portal</h1>
+        <p>Raise, track and manage campus service requests with a single dashboard.</p>
+        <a class="btn primary" asp-controller="ServiceRequest" asp-action="Create">+ Create a Request</a>
+        <a class="btn ghost" asp-controller="ServiceRequest" asp-action="Index">Manage Requests</a>
+    </div>
+    <div class="hero-mark">SC<span>+</span></div>
+</section>
+<div class="section-heading">
+    <div><div class="eyebrow">OVERVIEW</div><h2>Service dashboard</h2></div>
+    <span class="live"><i></i> Live database summary</span>
+</div>
+<section class="stats" id="stats">
+    <article class="stat-card"><span class="stat-label">Total Requests</span><strong id="total">@s.Total</strong><small>All submitted requests</small></article>
+    <article class="stat-card amber"><span class="stat-label">Pending</span><strong id="pending">@s.Pending</strong><small>Waiting for action</small></article>
+    <article class="stat-card blue"><span class="stat-label">In Progress</span><strong id="inprogress">@s.InProgress</strong><small>Currently being handled</small></article>
+    <article class="stat-card green"><span class="stat-label">Completed</span><strong id="completed">@s.Completed</strong><small>Successfully resolved</small></article>
+</section>
+<section class="panel">
+    <div class="panel-head">
+        <div><div class="eyebrow">RECENT ACTIVITY</div><h2>Latest service requests</h2></div>
+        <a asp-controller="ServiceRequest" asp-action="Index" class="text-link">View all →</a>
+    </div>
+    <div class="table-wrap">
+        <table><thead><tr><th>Student</th><th>Service</th><th>Priority</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody id="recentRows"><tr><td colspan="5" class="muted">Loading requests from API…</td></tr></tbody></table>
+    </div>
+</section>
+@section Scripts {
+<script src="~/js/dashboard.js"></script>
+}

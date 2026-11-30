@@ -1,0 +1,17 @@
+@model ServiceRequest
+@{
+    ViewData["Title"] = "Create Request";
+}
+<div class="form-shell">
+    <div class="eyebrow">NEW CAMPUS REQUEST</div><h1>Create Service Request</h1>
+    <p class="muted">Enter the details below. New requests are saved with Pending status.</p>
+    <form asp-action="Create" method="post" class="request-form">
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <label asp-for="StudentName"></label><input asp-for="StudentName" placeholder="Your full name" /><span asp-validation-for="StudentName"></span>
+        <label asp-for="Department"></label><input asp-for="Department" placeholder="e.g. CSE" /><span asp-validation-for="Department"></span>
+        <label asp-for="ServiceType"></label><select asp-for="ServiceType"><option value="">Select service</option>@foreach(var x in Lookups.ServiceTypes){<option value="@x">@x</option>}</select><span asp-validation-for="ServiceType"></span>
+        <label asp-for="Description"></label><textarea asp-for="Description" rows="4" placeholder="Describe the issue or service needed"></textarea><span asp-validation-for="Description"></span>
+        <label asp-for="Priority"></label><select asp-for="Priority">@foreach(var x in Lookups.Priorities){<option value="@x">@x</option>}</select>
+        <div class="form-actions"><button class="btn primary" type="submit">Submit Request</button><a class="btn ghost" asp-action="Index">Cancel</a></div>
+    </form>
+</div>

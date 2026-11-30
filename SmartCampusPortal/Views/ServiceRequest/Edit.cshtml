@@ -1,0 +1,17 @@
+@model ServiceRequest
+@{
+    ViewData["Title"] = "Edit Request";
+}
+<div class="form-shell">
+    <div class="eyebrow">UPDATE REQUEST #@Model.RequestId</div><h1>Edit Service Request</h1>
+    <form asp-action="Edit" method="post" class="request-form">
+        <input type="hidden" asp-for="RequestId" />
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <label asp-for="StudentName"></label><input asp-for="StudentName" /><span asp-validation-for="StudentName"></span>
+        <label asp-for="Department"></label><input asp-for="Department" /><span asp-validation-for="Department"></span>
+        <label asp-for="ServiceType"></label><select asp-for="ServiceType">@foreach(var x in Lookups.ServiceTypes){<option value="@x">@x</option>}</select>
+        <label asp-for="Description"></label><textarea asp-for="Description" rows="4"></textarea><span asp-validation-for="Description"></span>
+        <label asp-for="Priority"></label><select asp-for="Priority">@foreach(var x in Lookups.Priorities){<option value="@x">@x</option>}</select>
+        <div class="form-actions"><button class="btn primary" type="submit">Save Changes</button><a class="btn ghost" asp-action="Index">Cancel</a></div>
+    </form>
+</div>
